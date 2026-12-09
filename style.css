@@ -1,0 +1,285 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f6ff;
+}
+
+header {
+    background-color: #302b63;
+    color: white;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 15px;
+}
+
+.hero {
+    text-align: center;
+    padding: 100px 20px;
+    background-color: #e0e7ff;
+}
+
+.hero h1 {
+    font-size: 40px;
+    color: #302b63;
+}
+
+.hero p {
+    font-size: 18px;
+}
+
+button {
+    background-color: #302b63;
+    color: white;
+    padding: 14px 30px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.features {
+    text-align: center;
+    padding: 40px;
+}
+
+.cards {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+}
+
+.card {
+    background-color: white;
+    padding: 25px;
+    width: 220px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px #cccccc;
+}
+.register-container {
+    background: white;
+    width: 400px;
+    margin: 40px auto;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px #cccccc;
+}
+
+.register-container h1 {
+    text-align: center;
+    color: #302b63;
+}
+
+.register-container p {
+    text-align: center;
+}
+
+form label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+form input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 7px;
+    box-sizing: border-box;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+}
+
+form button {
+    width: 100%;
+    margin-top: 25px;
+    font-size: 16px;
+}
+.dashboard {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.dashboard h1 {
+    color: #302b63;
+    font-size: 35px;
+}
+
+.dashboard-cards {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.dashboard-card {
+    background: white;
+    width: 220px;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #cccccc;
+}
+
+.dashboard-card h2 {
+    color: #302b63;
+}
+
+.dashboard-card button {
+    margin-top: 15px;
+}
+form select,
+form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 7px;
+    box-sizing: border-box;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+form textarea {
+    resize: vertical;
+}
+/* Professional PeerLearn Design */
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f6fb;
+    color: #333;
+}
+
+header {
+    background: linear-gradient(90deg, #302b63, #24243e);
+    color: white;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #ffd369;
+}
+
+button {
+    background-color: #302b63;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #5148a3;
+    transform: translateY(-2px);
+}
+
+.dashboard-card {
+    transition: 0.3s;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px #cccccc;
+}
+
+.register-container {
+    max-width: 400px;
+    width: 85%;
+    background: white;
+    margin: 40px auto;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px #dddddd;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: 2px solid #5148a3;
+    border-color: #5148a3;
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 6px;
+    }
+
+    .dashboard-cards {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+/* Homepage Design */
+
+.hero {
+    text-align: center;
+    padding: 90px 20px;
+    background: linear-gradient(120deg,lightblue);
+    color: white;
+}
+
+.hero h1 {
+    font-size: 42px;
+}
+
+.hero p {
+    font-size: 18px;
+    max-width: 650px;
+    margin: 20px auto;
+    line-height: 1.7;
+}
+
+.hero button {
+    background: #ffd369;
+    color: #24243e;
+    margin: 10px;
+    font-weight: bold;
+}
+
+.home-features {
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.home-features h1 {
+    color: #302b63;
+    margin-bottom: 35px;
+}
+
+footer {
+    background: #24243e;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}

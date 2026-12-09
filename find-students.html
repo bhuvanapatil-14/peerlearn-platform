@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Find Students - PeerLearn</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>PeerLearn</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="profile.html">Profile</a>
+        </nav>
+    </header>
+
+    <div class="dashboard">
+        <h1>Find Students</h1>
+        <p>Search for students who can teach the skills you want to learn.</p>
+
+        <input type="text" id="searchSkill"
+               placeholder="Enter skill (Example: Python)"
+               style="padding: 12px; width: 280px;">
+
+        <button onclick="searchStudents()">Search</button>
+
+        <div id="studentResults"></div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

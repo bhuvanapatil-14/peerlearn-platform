@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Skills - PeerLearn</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>PeerLearn</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="profile.html">Profile</a>
+        </nav>
+    </header>
+
+    <div class="register-container">
+        <h1>Manage My Skills</h1>
+
+        <form id="skillsForm">
+
+            <label>Skills I Can Teach</label>
+            <input type="text" id="teachSkill"
+                   placeholder="Example: Java, HTML" required>
+
+            <label>Skills I Want to Learn</label>
+            <input type="text" id="learnSkill"
+                   placeholder="Example: Python, CSS" required>
+
+            <button type="submit">Save Skills</button>
+
+        </form>
+
+        <p id="skillsMessage"></p>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
