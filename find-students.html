@@ -1,34 +1,174 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>Find Students - PeerLearn</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Send Learning Request - PeerLearn</title>
+
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        .request-container {
+            max-width: 550px;
+            margin: 70px auto;
+            padding: 35px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .request-container h1 {
+            color: #302b63;
+        }
+
+        .request-container input {
+            width: 100%;
+            padding: 14px;
+            margin: 12px 0;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        .send-btn {
+            width: 100%;
+            padding: 14px;
+            margin-top: 15px;
+            background: #302b63;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        .send-btn:hover {
+            background: #484080;
+        }
+
+        #requestMessage {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
 </head>
+
 <body>
 
-    <header>
-        <h1>PeerLearn</h1>
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="dashboard.html">Dashboard</a>
-            <a href="profile.html">Profile</a>
-        </nav>
-    </header>
+<header>
+    <h2>PeerLearn</h2>
 
-    <div class="dashboard">
-        <h1>Find Students</h1>
-        <p>Search for students who can teach the skills you want to learn.</p>
+    <nav>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="requests.html">Requests</a>
+        <a href="profile.html">Profile</a>
+    </nav>
+</header>
 
-        <input type="text" id="searchSkill"
-               placeholder="Enter skill (Example: Python)"
-               style="padding: 12px; width: 280px;">
+<div class="request-container">
 
-        <button onclick="searchStudents()">Search</button>
+    <h1>Send Learning Request</h1>
 
-        <div id="studentResults"></div>
-    </div>
+    <p>Connect with another student and start learning together!</p>
 
-    <script src="script.js"></script>
+    <form id="sendRequestForm">
+
+        <input
+            type="email"
+            id="receiverEmail"
+            placeholder="Enter student's registered email"
+            required
+        >
+
+        <input
+            type="text"
+            id="requestSkill"
+            placeholder="Enter the skill you want to learn"
+            required
+        >
+
+        <button type="submit" class="send-btn">
+            Send Request
+        </button>
+
+    </form>
+
+    <p id="requestMessage"></p>
+
+</div>
+
+<script>
+
+const API = "http://localhost:8080";
+
+document.getElementById("sendRequestForm")
+.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const senderEmail = localStorage.getItem("studentEmail");
+
+    const receiverEmail =
+        document.getElementById("receiverEmail").value.trim();
+
+    const skill =
+        document.getElementById("requestSkill").value.trim();
+
+    const message =
+        document.getElementById("requestMessage");
+
+    if (!senderEmail) {
+        message.textContent = "Please login first.";
+        return;
+    }
+
+    if (senderEmail.toLowerCase() === receiverEmail.toLowerCase()) {
+        message.textContent = "You cannot send a request to yourself.";
+        return;
+    }
+
+    message.textContent = "Sending request...";
+
+    try {
+
+        const response = await fetch(API + "/api/request", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/x-www-form-urlencoded"
+            },
+
+            body: new URLSearchParams({
+                senderEmail: senderEmail,
+                receiverEmail: receiverEmail,
+                skill: skill
+            })
+
+        });
+
+        const result = await response.text();
+
+        message.textContent = result;
+
+        if (response.ok) {
+            document.getElementById("sendRequestForm").reset();
+        }
+
+    } catch(error) {
+
+        message.textContent =
+            "Server connection failed. Please start your Java backend.";
+
+    }
+
+});
+
+</script>
 
 </body>
 </html>
