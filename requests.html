@@ -2,53 +2,92 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Learning Requests - PeerLearn</title>
+    <title>PeerLearn - Learning Requests</title>
     <link rel="stylesheet" href="style.css">
 
     <style>
-        .request-container {
+        .main-container {
+            max-width: 950px;
+            margin: 50px auto;
+            padding: 25px;
             text-align: center;
-            margin: 100px auto;
-            padding: 30px;
         }
 
-        .request-options {
+        .options {
             display: flex;
             justify-content: center;
-            align-items: center;
-            gap: 35px;
+            gap: 25px;
             flex-wrap: wrap;
-            margin-top: 50px;
+            margin: 35px 0;
         }
 
-        .request-card {
-            background: white;
-            width: 280px;
-            padding: 35px 20px;
-            border-radius: 15px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.12);
-        }
-
-        .request-card h2 {
-            color: #302b63;
-        }
-
-        .request-card p {
-            margin: 20px 0;
-        }
-
-        .request-btn {
+        .option-btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
             background: #302b63;
             color: white;
-            border: none;
-            padding: 14px 25px;
-            border-radius: 7px;
-            font-size: 16px;
+            font-size: 17px;
             cursor: pointer;
         }
 
-        .request-btn:hover {
+        .option-btn:hover {
             background: #484080;
+        }
+
+        .section {
+            display: none;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-top: 25px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+            text-align: left;
+        }
+
+        .section h2 {
+            text-align: center;
+            color: #302b63;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 12px 0;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        .action-btn {
+            padding: 10px 22px;
+            border: none;
+            border-radius: 6px;
+            background: #302b63;
+            color: white;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        .accept {
+            background: green;
+        }
+
+        .reject {
+            background: crimson;
+        }
+
+        .request-card {
+            background: #f5f5fa;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border-left: 5px solid #302b63;
+        }
+
+        #message {
+            text-align: center;
+            margin-top: 15px;
         }
     </style>
 </head>
@@ -64,36 +103,299 @@
     </nav>
 </header>
 
-<div class="request-container">
+<div class="main-container">
 
     <h1>Learning Requests</h1>
-    <p>Connect with students and share your knowledge!</p>
+    <p>Connect with students and exchange knowledge!</p>
 
-    <div class="request-options">
+    <!-- TWO OPTIONS -->
 
-        <div class="request-card">
-            <h2>Send Request</h2>
-            <p>Send a learning request to another student.</p>
+    <div class="options">
 
-            <button class="request-btn"
-                onclick="window.location.href='find-students.html'">
+        <button class="option-btn" onclick="showSection('sendSection')">
+            Send Request
+        </button>
+
+        <button class="option-btn" onclick="loadReceivedRequests()">
+            Receive Requests
+        </button>
+
+    </div>
+
+    <!-- SEND REQUEST SECTION -->
+
+    <div id="sendSection" class="section">
+
+        <h2>Send Learning Request</h2>
+
+        <form id="requestForm">
+
+            <label>Student Email</label>
+
+            <input
+                type="email"
+                id="receiverEmail"
+                placeholder="Enter student's registered email"
+                required
+            >
+
+            <label>Skill You Want to Learn</label>
+
+            <input
+                type="text"
+                id="requestSkill"
+                placeholder="Example: Java, Python, HTML"
+                required
+            >
+
+            <button type="submit" class="action-btn">
                 Send Request
             </button>
-        </div>
 
-        <div class="request-card">
-            <h2>Received Requests</h2>
-            <p>See requests sent to you by other students.</p>
+        </form>
 
-            <button class="request-btn"
-                onclick="window.location.href='received-requests.html'">
-                View Requests
-            </button>
+        <p id="sendMessage"></p>
+
+    </div>
+
+    <!-- RECEIVE REQUEST SECTION -->
+
+    <div id="receiveSection" class="section">
+
+        <h2>Received Learning Requests</h2>
+
+        <div id="receivedRequests">
+            Click Receive Requests to load your requests.
         </div>
 
     </div>
 
+    <p id="message"></p>
+
 </div>
+
+<script>
+
+const API = "http://localhost:8080";
+
+// SHOW SELECTED SECTION
+
+function showSection(sectionId) {
+
+    document.getElementById("sendSection").style.display = "none";
+    document.getElementById("receiveSection").style.display = "none";
+
+    document.getElementById(sectionId).style.display = "block";
+}
+
+
+// SEND REQUEST
+
+document.getElementById("requestForm").addEventListener("submit",
+async function(event) {
+
+    event.preventDefault();
+
+    const senderEmail = localStorage.getItem("studentEmail");
+
+    const receiverEmail =
+        document.getElementById("receiverEmail").value.trim();
+
+    const skill =
+        document.getElementById("requestSkill").value.trim();
+
+    const sendMessage = document.getElementById("sendMessage");
+
+    if (!senderEmail) {
+        sendMessage.textContent = "Please login first.";
+        return;
+    }
+
+    if (senderEmail.toLowerCase() === receiverEmail.toLowerCase()) {
+        sendMessage.textContent = "You cannot send a request to yourself.";
+        return;
+    }
+
+    try {
+
+        const response = await fetch(API + "/api/request", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/x-www-form-urlencoded"
+            },
+
+            body: new URLSearchParams({
+                senderEmail: senderEmail,
+                receiverEmail: receiverEmail,
+                skill: skill
+            })
+
+        });
+
+        const result = await response.text();
+
+        sendMessage.textContent = result;
+
+        if (response.ok) {
+            document.getElementById("requestForm").reset();
+        }
+
+    } catch(error) {
+
+        sendMessage.textContent =
+            "Cannot connect to server. Please start the Java backend.";
+
+    }
+
+});
+
+
+// RECEIVE REQUESTS
+
+async function loadReceivedRequests() {
+
+    showSection("receiveSection");
+
+    const email = localStorage.getItem("studentEmail");
+
+    const container = document.getElementById("receivedRequests");
+
+    if (!email) {
+        container.textContent = "Please login first.";
+        return;
+    }
+
+    container.textContent = "Loading requests...";
+
+    try {
+
+        const response = await fetch(
+            API + "/api/requests?email=" +
+            encodeURIComponent(email) +
+            "&type=received"
+        );
+
+        if (!response.ok) {
+            throw new Error("Unable to retrieve requests.");
+        }
+
+        const requests = await response.json();
+
+        container.innerHTML = "";
+
+        if (!Array.isArray(requests) || requests.length === 0) {
+
+            container.textContent = "No requests received yet.";
+            return;
+
+        }
+
+        requests.forEach(request => {
+
+            const card = document.createElement("div");
+
+            card.className = "request-card";
+
+            const title = document.createElement("h3");
+            title.textContent = "Request from " +
+                (request.sender || "Student");
+
+            const emailText = document.createElement("p");
+            emailText.textContent =
+                "Email: " + (request.senderEmail || "");
+
+            const skillText = document.createElement("p");
+            skillText.textContent =
+                "Skill: " + (request.skill || "");
+
+            const statusText = document.createElement("p");
+            statusText.textContent =
+                "Status: " + (request.status || "PENDING");
+
+            card.appendChild(title);
+            card.appendChild(emailText);
+            card.appendChild(skillText);
+            card.appendChild(statusText);
+
+            if (request.status === "PENDING") {
+
+                const acceptBtn = document.createElement("button");
+                acceptBtn.className = "action-btn accept";
+                acceptBtn.textContent = "Accept";
+
+                acceptBtn.onclick = () =>
+                    updateRequest(request.id, "ACCEPTED");
+
+                const rejectBtn = document.createElement("button");
+                rejectBtn.className = "action-btn reject";
+                rejectBtn.textContent = "Reject";
+
+                rejectBtn.onclick = () =>
+                    updateRequest(request.id, "REJECTED");
+
+                card.appendChild(acceptBtn);
+                card.appendChild(rejectBtn);
+
+            }
+
+            container.appendChild(card);
+
+        });
+
+    } catch(error) {
+
+        container.textContent =
+            "Unable to load requests. Check whether your backend is running.";
+
+    }
+
+}
+
+
+// ACCEPT OR REJECT REQUEST
+
+async function updateRequest(id, status) {
+
+    const email = localStorage.getItem("studentEmail");
+
+    try {
+
+        const response = await fetch(API + "/api/request/update", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/x-www-form-urlencoded"
+            },
+
+            body: new URLSearchParams({
+                requestId: id,
+                email: email,
+                status: status
+            })
+
+        });
+
+        const result = await response.text();
+
+        document.getElementById("message").textContent = result;
+
+        if (response.ok) {
+            loadReceivedRequests();
+        }
+
+    } catch(error) {
+
+        document.getElementById("message").textContent =
+            "Unable to update request.";
+
+    }
+
+}
+
+</script>
 
 </body>
 </html>
