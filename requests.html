@@ -8,21 +8,47 @@
     <style>
         .request-container {
             text-align: center;
-            margin: 120px auto;
+            margin: 100px auto;
+            padding: 30px;
         }
 
-        .receive-btn {
-            padding: 18px 35px;
+        .request-options {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 35px;
+            flex-wrap: wrap;
+            margin-top: 50px;
+        }
+
+        .request-card {
+            background: white;
+            width: 280px;
+            padding: 35px 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+        }
+
+        .request-card h2 {
+            color: #302b63;
+        }
+
+        .request-card p {
+            margin: 20px 0;
+        }
+
+        .request-btn {
             background: #302b63;
             color: white;
             border: none;
-            border-radius: 8px;
-            font-size: 18px;
+            padding: 14px 25px;
+            border-radius: 7px;
+            font-size: 16px;
             cursor: pointer;
         }
 
-        .receive-btn:hover {
-            background: #24204d;
+        .request-btn:hover {
+            background: #484080;
         }
     </style>
 </head>
@@ -31,6 +57,7 @@
 
 <header>
     <h2>PeerLearn</h2>
+
     <nav>
         <a href="dashboard.html">Dashboard</a>
         <a href="profile.html">Profile</a>
@@ -40,12 +67,31 @@
 <div class="request-container">
 
     <h1>Learning Requests</h1>
-    <p>View the learning requests sent to you.</p>
+    <p>Connect with students and share your knowledge!</p>
 
-    <button class="receive-btn"
-        onclick="window.location.href='received-requests.html'">
-        Receive Requests
-    </button>
+    <div class="request-options">
+
+        <div class="request-card">
+            <h2>Send Request</h2>
+            <p>Send a learning request to another student.</p>
+
+            <button class="request-btn"
+                onclick="window.location.href='find-students.html'">
+                Send Request
+            </button>
+        </div>
+
+        <div class="request-card">
+            <h2>Received Requests</h2>
+            <p>See requests sent to you by other students.</p>
+
+            <button class="request-btn"
+                onclick="window.location.href='received-requests.html'">
+                View Requests
+            </button>
+        </div>
+
+    </div>
 
 </div>
 
