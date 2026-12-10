@@ -1,41 +1,53 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
     <title>Learning Requests - PeerLearn</title>
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        .request-container {
+            text-align: center;
+            margin: 120px auto;
+        }
+
+        .receive-btn {
+            padding: 18px 35px;
+            background: #302b63;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .receive-btn:hover {
+            background: #24204d;
+        }
+    </style>
 </head>
 
 <body>
 
 <header>
     <h2>PeerLearn</h2>
-
     <nav>
         <a href="dashboard.html">Dashboard</a>
-        <a href="find-students.html">Find Students</a>
         <a href="profile.html">Profile</a>
     </nav>
 </header>
 
-<div class="register-container">
+<div class="request-container">
 
     <h1>Learning Requests</h1>
+    <p>View the learning requests sent to you.</p>
 
-    <h2>Requests Received</h2>
-
-    <div id="receivedRequests">
-        <p>Loading requests...</p>
-    </div>
-
-    <h2>Requests Sent</h2>
-
-    <div id="sentRequests">
-        <p>Loading requests...</p>
-    </div>
+    <button class="receive-btn"
+        onclick="window.location.href='received-requests.html'">
+        Receive Requests
+    </button>
 
 </div>
-
-<script src="script.js"></script>
 
 </body>
 </html>
