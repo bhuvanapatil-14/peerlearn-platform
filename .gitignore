@@ -1,0 +1,8 @@
+# Java compiled files
+*.class
+
+# Maven generated files
+backend/target/
+
+# VS Code files
+.vscode/
